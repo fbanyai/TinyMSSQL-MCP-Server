@@ -5,6 +5,8 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js';
 import sql from 'mssql';
 import {
+  ExecuteQueryTool,
+  ExecuteQueryWithSessionContextTool,
   GetTableDetailsTool,
   ListFunctionsTool,
   ListIndexesTool,
@@ -46,7 +48,9 @@ class SQLMCPServer {
       new ListProceduresTool(),
       new ListFunctionsTool(),
       new ListIndexesTool(),
-      new GetTableDetailsTool()
+      new GetTableDetailsTool(),
+      new ExecuteQueryTool(),
+      new ExecuteQueryWithSessionContextTool()
     ];
 
     for (const tool of toolInstances) {
